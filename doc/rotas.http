@@ -1,0 +1,78 @@
+@baseUrl = http://localhost:3333
+
+### =====================================================
+### Health check
+### =====================================================
+
+### Verificar se a API está funcionando
+GET {{baseUrl}}/health
+
+
+### =====================================================
+### Categorias
+### =====================================================
+
+### Listar todas as categorias
+GET {{baseUrl}}/api/categories
+
+### Buscar categoria por ID
+GET {{baseUrl}}/api/categories/1
+
+### Criar uma nova categoria
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Programação",
+  "description": "Livros sobre lógica, algoritmos e linguagens de programação."
+}
+
+### Atualizar uma categoria existente
+PUT {{baseUrl}}/api/categories/1
+Content-Type: application/json
+
+{
+  "name": "Programação e Algoritmos",
+  "description": "Livros sobre lógica, algoritmos, estruturas de dados e linguagens de programação."
+}
+
+### Remover uma categoria
+DELETE {{baseUrl}}/api/categories/3
+
+
+### =====================================================
+### Livros
+### =====================================================
+
+### Listar todos os livros
+GET {{baseUrl}}/api/books
+
+### Buscar livro por ID
+GET {{baseUrl}}/api/books/1
+
+### Criar um novo livro
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Use a Cabeça! Java",
+  "author": "Kathy Sierra",
+  "publicationYear": 2005,
+  "isbn": "9788576081739",
+  "categoryId": 1
+}
+
+### Atualizar um livro existente
+PUT {{baseUrl}}/api/books/1
+Content-Type: application/json
+
+{
+  "title": "Algoritmos: Teoria e Prática",
+  "author": "Thomas H. Cormen",
+  "publicationYear": 2012,
+  "isbn": "9788535236996",
+  "categoryId": 1
+}
+
+### Remover um livro
+DELETE {{baseUrl}}/api/books/2

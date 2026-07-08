@@ -1,0 +1,13 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Importante:
+// Este projeto NÃO declara models do Prisma.
+// O Prisma é utilizado apenas para abrir a conexão com o banco.
+// Toda manipulação dos dados está nos arquivos SQL e nos repositórios com SQL manual.
